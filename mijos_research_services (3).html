@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIJOS Research Services | Professional Academic Assistance</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --navy: #0b1f3a; --navy-mid: #122a50; --gold: #c8993a; --gold-light: #e8b85a;
+  --cream: #faf7f2; --white: #ffffff; --text: #1a2a3a; --text-muted: #5a6a7a;
+  --border: rgba(200,153,58,0.2); --radius: 12px; --shadow: 0 8px 40px rgba(11,31,58,0.12);
+  --green: #25D366;
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  background: rgba(11,31,58,0.97); backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(200,153,58,0.22);
+  padding: 0 5%; display: flex; align-items: center; justify-content: space-between; height: 68px;
+  transition: box-shadow .3s;
+}
+nav.scrolled { box-shadow: 0 4px 30px rgba(0,0,0,0.35); }
+.nav-brand { font-family: 'Playfair Display', serif; font-size: 1.35rem; color: var(--white); }
+.nav-brand span { color: var(--gold); }
+.nav-links { display: flex; gap: 24px; list-style: none; }
+.nav-links a { color: rgba(255,255,255,0.72); text-decoration: none; font-size: .82rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; transition: color .2s; }
+.nav-links a:hover { color: var(--gold); }
+.nav-wa { background: var(--green); color: #fff !important; padding: 8px 18px; border-radius: 50px; font-size: .8rem !important; }
+.nav-wa:hover { background: #1aaa50; transform: none; }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+.hamburger span { width: 24px; height: 2px; background: #fff; border-radius: 2px; transition: .3s; }
+.mobile-menu { display: none; flex-direction: column; position: fixed; top: 68px; left: 0; right: 0; background: var(--navy); border-bottom: 1px solid var(--border); padding: 20px 5%; gap: 14px; z-index: 199; }
+.mobile-menu.open { display: flex; }
+.mobile-menu a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 1rem; font-weight: 500; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh; background: linear-gradient(135deg, #071527 0%, #0d2245 50%, #0f2848 100%);
+  display: flex; align-items: center; padding: 100px 5% 70px; position: relative; overflow: hidden;
+}
+#hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 55% 70% at 15% 60%, rgba(200,153,58,0.09) 0%, transparent 65%),
+              radial-gradient(ellipse 40% 50% at 85% 20%, rgba(100,160,255,0.06) 0%, transparent 60%);
+  pointer-events: none;
+}
+.hero-grid-bg { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.hero-grid-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(200,153,58,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(200,153,58,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+}
+.hero-inner { position: relative; z-index: 1; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.hero-content { max-width: 600px; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(200,153,58,0.13); border: 1px solid rgba(200,153,58,0.38); color: var(--gold-light);
+  font-size: .76rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+  padding: 7px 18px; border-radius: 50px; margin-bottom: 28px; animation: fadeUp .6s ease both;
+}
+.hero-badge::before { content: ''; width: 7px; height: 7px; background: var(--gold); border-radius: 50%; animation: pulse 1.8s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.4)} }
+h1.hero-title {
+  font-family: 'Playfair Display', serif; font-size: clamp(2rem,3.8vw,3.4rem); color: var(--white);
+  line-height: 1.18; margin-bottom: 22px; animation: fadeUp .7s .1s ease both;
+}
+h1.hero-title em { font-style: normal; color: var(--gold); }
+.hero-benefits { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; animation: fadeUp .7s .18s ease both; }
+.benefit-pill { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.8); font-size: .78rem; font-weight: 500; padding: 5px 12px; border-radius: 50px; }
+.pill-dot { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; flex-shrink: 0; }
+.hero-sub { font-size: clamp(.9rem,1.8vw,1.05rem); color: rgba(255,255,255,0.65); line-height: 1.75; margin-bottom: 34px; font-weight: 300; animation: fadeUp .7s .22s ease both; }
+.hero-cta { animation: fadeUp .7s .3s ease both; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.btn-wa {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: linear-gradient(135deg,#25D366,#1aaa50); color: #fff; font-weight: 600; font-size: 1rem;
+  padding: 16px 32px; border-radius: 50px; text-decoration: none;
+  box-shadow: 0 8px 32px rgba(37,211,102,0.38); transition: transform .2s, box-shadow .2s; position: relative; overflow: hidden;
+}
+.btn-wa::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg,rgba(255,255,255,0.12),transparent); border-radius: inherit; }
+.btn-wa:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(37,211,102,0.48); }
+.btn-wa svg, .btn-wa span { position: relative; z-index: 1; }
+.btn-wa svg { width: 22px; height: 22px; fill: #fff; flex-shrink: 0; }
+.btn-ghost { display: inline-flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.65); font-size: .92rem; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.22); padding-bottom: 2px; transition: color .2s, border-color .2s; }
+.btn-ghost:hover { color: var(--gold); border-color: var(--gold); }
+
+/* Trust badges strip */
+.hero-trust { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; animation: fadeUp .7s .38s ease both; }
+.trust-badge { display: inline-flex; align-items: center; gap: 7px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); color: rgba(255,255,255,0.7); font-size: .76rem; font-weight: 500; padding: 5px 12px; border-radius: 6px; }
+.trust-badge .tb-icon { font-size: .9rem; }
+
+.hero-stats { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 36px; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.08); animation: fadeUp .7s .4s ease both; }
+.stat-num { font-family: 'Playfair Display', serif; font-size: 1.85rem; color: var(--gold); line-height: 1; }
+.stat-label { font-size: .74rem; color: rgba(255,255,255,0.45); text-transform: uppercase; letter-spacing: .07em; margin-top: 3px; }
+
+/* Image panel */
+.hero-image-panel { position: relative; animation: fadeUp .9s .25s ease both; display: flex; align-items: center; justify-content: center; }
+.hero-image-panel::before {
+  content: ''; position: absolute; width: 85%; height: 85%;
+  background: radial-gradient(ellipse at center, rgba(200,153,58,0.22) 0%, transparent 70%);
+  border-radius: 50%; filter: blur(40px); z-index: 0; animation: blobPulse 4s ease-in-out infinite;
+}
+@keyframes blobPulse { 0%,100%{transform:scale(1);opacity:.8} 50%{transform:scale(1.07);opacity:1} }
+.hero-img-frame { position: relative; z-index: 1; width: 100%; max-width: 520px; }
+.hero-img-frame::before, .hero-img-frame::after { content: ''; position: absolute; width: 60px; height: 60px; border-color: var(--gold); border-style: solid; z-index: 3; opacity: .6; }
+.hero-img-frame::before { top: -14px; left: -14px; border-width: 3px 0 0 3px; border-radius: 8px 0 0 0; }
+.hero-img-frame::after { bottom: -14px; right: -14px; border-width: 0 3px 3px 0; border-radius: 0 0 8px 0; }
+.hero-img-wrap {
+  position: relative; border-radius: 22px; overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.55), 0 0 0 1px rgba(200,153,58,0.2), inset 0 1px 0 rgba(255,255,255,0.08);
+  transform: perspective(900px) rotateY(-3deg) rotateX(1deg); transition: transform .5s ease;
+}
+.hero-img-wrap:hover { transform: perspective(900px) rotateY(0deg) rotateX(0deg) scale(1.01); }
+.hero-img-wrap img { width: 100%; display: block; object-fit: cover; aspect-ratio: 4/5; filter: brightness(.93) contrast(1.05) saturate(1.08); transition: filter .4s; }
+.hero-img-wrap:hover img { filter: brightness(1) contrast(1.03) saturate(1.1); }
+.hero-img-wrap::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 55%, rgba(7,21,39,0.65) 100%); pointer-events: none; }
+.img-badge {
+  position: absolute; bottom: 22px; left: 22px; z-index: 4;
+  background: rgba(7,21,39,0.85); backdrop-filter: blur(12px);
+  border: 1px solid rgba(200,153,58,0.35); border-radius: 14px; padding: 14px 18px;
+  display: flex; align-items: center; gap: 12px; animation: floatBadge 3.5s ease-in-out infinite;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+}
+@keyframes floatBadge { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+.img-badge-icon { width: 38px; height: 38px; background: linear-gradient(135deg,#25D366,#1aaa50); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+.img-badge-text strong { display: block; font-size: .82rem; font-weight: 700; color: #fff; line-height: 1.2; }
+.img-badge-text span { font-size: .72rem; color: rgba(255,255,255,0.5); }
+.stars { color: #f5c518; font-size: .72rem; letter-spacing: 1px; }
+.img-card-top { position: absolute; top: 22px; right: -20px; z-index: 4; background: rgba(7,21,39,0.88); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 12px 16px; display: flex; align-items: center; gap: 10px; animation: floatBadge 4s .8s ease-in-out infinite; box-shadow: 0 8px 28px rgba(0,0,0,0.35); }
+.img-card-top .card-emoji { font-size: 1.4rem; }
+.img-card-top strong { display: block; font-size: .8rem; color: #fff; font-weight: 600; }
+.img-card-top span { font-size: .7rem; color: rgba(255,255,255,0.45); }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+/* ── SECTION COMMONS ── */
+section { padding: 90px 5%; }
+.section-label { display: inline-block; font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+h2.section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem,4vw,2.8rem); color: var(--navy); line-height: 1.22; margin-bottom: 16px; }
+.section-intro { font-size: 1.03rem; color: var(--text-muted); max-width: 560px; line-height: 1.7; margin-bottom: 50px; }
+.section-center { text-align: center; }
+.section-center .section-intro { margin-left: auto; margin-right: auto; }
+
+/* ── STATS BANNER ── */
+#stats { background: var(--navy); padding: 60px 5%; }
+.stats-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
+.stat-box { text-align: center; padding: 28px 16px; border-right: 1px solid rgba(255,255,255,0.07); }
+.stat-box:last-child { border-right: none; }
+.stat-box .stat-num { font-family: 'Playfair Display', serif; font-size: 2.6rem; color: var(--gold); display: block; line-height: 1; margin-bottom: 8px; }
+.stat-box .stat-label { font-size: .82rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: .06em; }
+
+/* ── PORTFOLIO ── */
+#portfolio { background: var(--white); }
+.portfolio-filter { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 40px; }
+.filter-btn { padding: 8px 20px; border: 1.5px solid rgba(11,31,58,0.15); background: transparent; border-radius: 50px; font-family: 'DM Sans', sans-serif; font-size: .83rem; font-weight: 500; color: var(--text-muted); cursor: pointer; transition: all .2s; }
+.filter-btn.active, .filter-btn:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+.portfolio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.port-card {
+  background: var(--cream); border-radius: 16px; overflow: hidden;
+  border: 1px solid rgba(11,31,58,0.07); transition: transform .28s, box-shadow .28s;
+  display: flex; flex-direction: column;
+}
+.port-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(11,31,58,0.13); }
+.port-thumb { width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block; background: linear-gradient(135deg, #0d2245, #1a3a6a); position: relative; overflow: hidden; }
+.port-thumb-inner { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--navy), #1a3a6a); position: relative; }
+.port-thumb-emoji { font-size: 3.2rem; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3)); }
+.port-thumb-pattern { position: absolute; inset: 0; background-image: radial-gradient(circle at 20% 80%, rgba(200,153,58,0.15) 0%, transparent 50%), radial-gradient(circle at 80% 20%, rgba(100,160,255,0.1) 0%, transparent 50%); }
+.port-badge { position: absolute; top: 12px; left: 12px; background: rgba(200,153,58,0.92); color: #fff; font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 4px 12px; border-radius: 50px; }
+.port-body { padding: 22px 20px; flex: 1; display: flex; flex-direction: column; }
+.port-category { font-size: .72rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+.port-body h3 { font-size: 1rem; font-weight: 600; color: var(--navy); margin-bottom: 8px; line-height: 1.35; }
+.port-body p { font-size: .85rem; color: var(--text-muted); line-height: 1.6; flex: 1; margin-bottom: 16px; }
+.port-link { display: inline-flex; align-items: center; gap: 6px; color: var(--navy); font-size: .83rem; font-weight: 600; text-decoration: none; border: 1.5px solid rgba(11,31,58,0.18); padding: 8px 16px; border-radius: 50px; transition: all .2s; align-self: flex-start; }
+.port-link:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+/* ── HOW IT WORKS ── */
+#process { background: linear-gradient(135deg, var(--navy) 0%, #1a3560 100%); }
+#process h2.section-title { color: #fff; }
+#process .section-label { color: var(--gold); }
+#process .section-intro { color: rgba(255,255,255,0.6); }
+.process-timeline { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; position: relative; }
+.process-timeline::before { content: ''; position: absolute; top: 36px; left: calc(10% + 18px); right: calc(10% + 18px); height: 2px; background: linear-gradient(90deg, var(--gold), rgba(200,153,58,0.3)); z-index: 0; }
+.process-step { text-align: center; padding: 0 10px; position: relative; z-index: 1; }
+.step-num {
+  width: 72px; height: 72px; border-radius: 50%; background: rgba(200,153,58,0.12);
+  border: 2px solid rgba(200,153,58,0.4); display: flex; flex-direction: column;
+  align-items: center; justify-content: center; margin: 0 auto 20px;
+  font-size: 1.6rem; transition: all .3s; position: relative; z-index: 1;
+  backdrop-filter: blur(6px);
+}
+.process-step:hover .step-num { background: rgba(200,153,58,0.25); border-color: var(--gold); transform: scale(1.1); }
+.step-num .step-emoji { font-size: 1.5rem; }
+.process-step h3 { font-size: .95rem; font-weight: 600; color: #fff; margin-bottom: 8px; }
+.process-step p { font-size: .8rem; color: rgba(255,255,255,0.52); line-height: 1.55; }
+
+/* ── SERVICES ── */
+#services { background: var(--cream); }
+.services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px,1fr)); gap: 20px; }
+.service-card { background: var(--white); border: 1px solid rgba(11,31,58,0.07); border-radius: var(--radius); padding: 28px 24px; transition: transform .25s, box-shadow .25s, border-color .25s; position: relative; overflow: hidden; }
+.service-card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--gold); transform: scaleY(0); transform-origin: bottom; transition: transform .3s ease; }
+.service-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); border-color: var(--border); }
+.service-card:hover::before { transform: scaleY(1); }
+.service-icon { width: 46px; height: 46px; background: rgba(200,153,58,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; font-size: 1.3rem; }
+.service-card h3 { font-size: .97rem; font-weight: 600; color: var(--navy); margin-bottom: 7px; }
+.service-card p { font-size: .85rem; color: var(--text-muted); line-height: 1.6; }
+
+/* ── TESTIMONIALS ── */
+#testimonials { background: var(--white); }
+.testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.testi-card {
+  background: var(--cream); border: 1px solid rgba(11,31,58,0.07); border-radius: 16px;
+  padding: 28px 24px; transition: transform .25s, box-shadow .25s; position: relative;
+}
+.testi-card:hover { transform: translateY(-5px); box-shadow: 0 16px 45px rgba(11,31,58,0.1); }
+.testi-card::before { content: '\201C'; position: absolute; top: 16px; right: 22px; font-family: 'Playfair Display', serif; font-size: 4rem; color: rgba(200,153,58,0.18); line-height: 1; }
+.testi-stars { color: #f5c518; font-size: .85rem; letter-spacing: 2px; margin-bottom: 14px; }
+.testi-text { font-size: .9rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+.testi-author { display: flex; align-items: center; gap: 12px; }
+.testi-avatar { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--navy), #1a3a6a); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+.testi-name { font-size: .9rem; font-weight: 600; color: var(--navy); }
+.testi-meta { font-size: .75rem; color: var(--text-muted); margin-top: 2px; }
+
+/* ── CASE STUDIES ── */
+#cases { background: var(--cream); }
+.cases-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.case-card { background: var(--white); border-radius: 18px; overflow: hidden; border: 1px solid rgba(11,31,58,0.07); box-shadow: var(--shadow); transition: transform .3s, box-shadow .3s; }
+.case-card:hover { transform: translateY(-6px); box-shadow: 0 24px 60px rgba(11,31,58,0.14); }
+.case-header { padding: 28px 26px 20px; border-bottom: 1px solid rgba(11,31,58,0.06); }
+.case-tag { display: inline-block; background: rgba(200,153,58,0.12); color: var(--gold); font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 4px 12px; border-radius: 50px; margin-bottom: 12px; }
+.case-header h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--navy); line-height: 1.3; }
+.case-body { padding: 20px 26px 26px; }
+.case-row { margin-bottom: 16px; }
+.case-row-label { font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--gold); margin-bottom: 4px; }
+.case-row-text { font-size: .87rem; color: var(--text-muted); line-height: 1.6; }
+.case-stats { display: flex; gap: 16px; margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(11,31,58,0.06); }
+.case-stat { text-align: center; flex: 1; }
+.case-stat .cs-num { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--navy); font-weight: 700; }
+.case-stat .cs-label { font-size: .68rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: .06em; }
+
+/* ── TOOLS ── */
+#tools { background: var(--navy); }
+#tools h2.section-title { color: #fff; }
+#tools .section-label { color: var(--gold); }
+#tools .section-intro { color: rgba(255,255,255,0.6); }
+.tools-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.tool-card {
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px; padding: 24px 16px; text-align: center; transition: all .25s;
+}
+.tool-card:hover { background: rgba(200,153,58,0.1); border-color: rgba(200,153,58,0.3); transform: translateY(-4px); }
+.tool-icon { font-size: 2.2rem; margin-bottom: 10px; display: block; }
+.tool-name { font-size: .88rem; font-weight: 600; color: #fff; margin-bottom: 4px; }
+.tool-desc { font-size: .72rem; color: rgba(255,255,255,0.42); }
+.tool-badge { display: inline-block; margin-top: 8px; font-size: .65rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--gold); background: rgba(200,153,58,0.12); padding: 2px 10px; border-radius: 50px; }
+
+/* ── WHY CHOOSE ── */
+#why { background: linear-gradient(135deg, #0d2245 0%, #1a3560 100%); }
+#why .section-label { color: var(--gold); }
+#why h2.section-title { color: #fff; }
+#why .section-intro { color: rgba(255,255,255,0.6); }
+.why-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px,1fr)); gap: 22px; }
+.why-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(200,153,58,0.2); border-radius: var(--radius); padding: 30px 24px; text-align: center; transition: background .3s, transform .25s; }
+.why-card:hover { background: rgba(200,153,58,0.08); transform: translateY(-4px); }
+.why-icon { width: 58px; height: 58px; background: rgba(200,153,58,0.15); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin: 0 auto 16px; border: 2px solid rgba(200,153,58,0.28); }
+.why-card h3 { font-size: 1rem; font-weight: 600; color: #fff; margin-bottom: 9px; }
+.why-card p { font-size: .85rem; color: rgba(255,255,255,0.52); line-height: 1.6; }
+
+/* ── FAQ ── */
+#faq { background: var(--cream); }
+.faq-list { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+.faq-item { background: var(--white); border: 1px solid rgba(11,31,58,0.08); border-radius: 12px; overflow: hidden; transition: box-shadow .2s; }
+.faq-item:hover { box-shadow: 0 4px 20px rgba(11,31,58,0.08); }
+.faq-q { display: flex; align-items: center; justify-content: space-between; padding: 20px 22px; cursor: pointer; gap: 16px; user-select: none; }
+.faq-q span { font-size: .97rem; font-weight: 600; color: var(--navy); line-height: 1.4; }
+.faq-icon { width: 28px; height: 28px; border-radius: 50%; background: rgba(200,153,58,0.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--gold); font-size: 1.1rem; font-weight: 700; transition: transform .3s, background .2s; }
+.faq-item.open .faq-icon { transform: rotate(45deg); background: var(--gold); color: #fff; }
+.faq-a { max-height: 0; overflow: hidden; transition: max-height .4s ease, padding .3s; }
+.faq-item.open .faq-a { max-height: 300px; }
+.faq-a p { padding: 0 22px 20px; font-size: .9rem; color: var(--text-muted); line-height: 1.7; }
+
+/* ── CONTACT ── */
+#contact { background: var(--white); }
+.contact-wrapper { display: grid; grid-template-columns: 1fr 1.4fr; gap: 50px; align-items: start; }
+.contact-wa-btn { display: inline-flex; align-items: center; gap: 12px; background: var(--green); color: #fff; font-weight: 600; font-size: 1.05rem; padding: 18px 34px; border-radius: 50px; text-decoration: none; box-shadow: 0 6px 30px rgba(37,211,102,0.3); margin-bottom: 32px; transition: transform .2s, box-shadow .2s; width: fit-content; }
+.contact-wa-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 40px rgba(37,211,102,0.4); }
+.contact-wa-btn svg { width: 22px; height: 22px; fill: #fff; }
+.contact-detail { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 18px; }
+.cd-icon { width: 40px; height: 40px; background: rgba(200,153,58,0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+.contact-detail p { font-size: .9rem; color: var(--text-muted); line-height: 1.6; }
+.contact-detail strong { display: block; font-size: .78rem; font-weight: 600; color: var(--navy); margin-bottom: 3px; letter-spacing: .04em; text-transform: uppercase; }
+.contact-form { background: var(--cream); border: 1px solid rgba(11,31,58,0.08); border-radius: 16px; padding: 38px 34px; box-shadow: var(--shadow); }
+.contact-form h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--navy); margin-bottom: 6px; }
+.form-sub { font-size: .87rem; color: var(--text-muted); margin-bottom: 26px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { margin-bottom: 16px; }
+.form-group label { display: block; font-size: .78rem; font-weight: 600; color: var(--navy); margin-bottom: 6px; letter-spacing: .04em; text-transform: uppercase; }
+.form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px 16px; border: 1.5px solid rgba(11,31,58,0.12); border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: .93rem; color: var(--text); background: var(--white); outline: none; transition: border-color .2s, box-shadow .2s; appearance: none; }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(200,153,58,0.12); }
+.form-group textarea { resize: vertical; min-height: 100px; }
+.btn-submit { width: 100%; padding: 15px; background: var(--navy); color: #fff; font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 600; border: none; border-radius: 50px; cursor: pointer; transition: background .25s, transform .2s; letter-spacing: .04em; }
+.btn-submit:hover { background: var(--navy-mid); transform: translateY(-2px); }
+.form-note { font-size: .76rem; color: var(--text-muted); text-align: center; margin-top: 12px; }
+
+/* ── FOOTER ── */
+footer { background: var(--navy); color: rgba(255,255,255,0.55); padding: 44px 5%; text-align: center; }
+.footer-brand { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: #fff; margin-bottom: 8px; }
+.footer-brand span { color: var(--gold); }
+.footer-location { font-size: .87rem; color: rgba(255,255,255,0.48); margin-bottom: 18px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.footer-divider { width: 50px; height: 1px; background: rgba(200,153,58,0.3); margin: 18px auto; }
+.footer-disclaimer { font-size: .79rem; color: rgba(255,255,255,0.32); max-width: 560px; margin: 0 auto; line-height: 1.6; font-style: italic; }
+.footer-copy { margin-top: 16px; font-size: .75rem; color: rgba(255,255,255,0.22); }
+
+/* ── REVEAL ── */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .65s ease, transform .65s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1100px) {
+  .tools-grid { grid-template-columns: repeat(4,1fr); }
+  .portfolio-grid { grid-template-columns: repeat(2,1fr); }
+  .stats-grid { grid-template-columns: repeat(3,1fr); }
+  .stat-box { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.07); }
+}
+@media (max-width: 900px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 48px; text-align: center; }
+  .hero-content { max-width: 100%; }
+  .hero-benefits, .hero-cta, .hero-stats, .hero-trust { justify-content: center; }
+  .hero-image-panel { order: -1; }
+  .hero-img-frame { max-width: 380px; margin: 0 auto; }
+  .img-card-top { right: -5px; }
+  .process-timeline { grid-template-columns: repeat(3,1fr); gap: 24px; }
+  .process-timeline::before { display: none; }
+  .testimonials-grid { grid-template-columns: 1fr 1fr; }
+  .cases-grid { grid-template-columns: 1fr 1fr; }
+  .tools-grid { grid-template-columns: repeat(3,1fr); }
+}
+@media (max-width: 700px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  section { padding: 65px 5%; }
+  .portfolio-grid { grid-template-columns: 1fr; }
+  .testimonials-grid { grid-template-columns: 1fr; }
+  .cases-grid { grid-template-columns: 1fr; }
+  .contact-wrapper { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .contact-form { padding: 26px 20px; }
+  .process-timeline { grid-template-columns: 1fr 1fr; }
+  .tools-grid { grid-template-columns: repeat(2,1fr); }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) {
+  .services-grid { grid-template-columns: 1fr; }
+  .why-grid { grid-template-columns: 1fr; }
+  .hero-img-frame { max-width: 300px; }
+  .img-card-top { display: none; }
+  .process-timeline { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-brand">MIJOS <span>Research</span></div>
+  <ul class="nav-links">
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="https://wa.me/2347069787900?text=Hello%2C%20I%20need%20research%20assistance" class="nav-wa" target="_blank" rel="noopener">WhatsApp Us</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#portfolio" class="mobile-link">Portfolio</a>
+  <a href="#services" class="mobile-link">Services</a>
+  <a href="#testimonials" class="mobile-link">Reviews</a>
+  <a href="#faq" class="mobile-link">FAQ</a>
+  <a href="#contact" class="mobile-link">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">Trusted Academic Support · UniPort</div>
+      <h1 class="hero-title">Professional Research Assistance for <em>Final Year &amp; Postgraduate</em> Students</h1>
+      <div class="hero-benefits">
+        <span class="benefit-pill"><span class="pill-dot"></span>Thesis &amp; Dissertations</span>
+        <span class="benefit-pill"><span class="pill-dot"></span>Data Analysis</span>
+        <span class="benefit-pill"><span class="pill-dot"></span>Plagiarism Reduction</span>
+        <span class="benefit-pill"><span class="pill-dot"></span>Fast Delivery</span>
+        <span class="benefit-pill"><span class="pill-dot"></span>100% Confidential</span>
+      </div>
+      <p class="hero-sub">Expert academic consulting for university students — from proposal to final submission. Fast, reliable, and strictly confidential.</p>
+      <div class="hero-cta">
+        <a href="https://wa.me/2347069787900?text=Hello%2C%20I%20need%20research%20assistance" class="btn-wa" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.555 4.116 1.528 5.845L0 24l6.335-1.508A11.955 11.955 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818c-1.98 0-3.83-.54-5.42-1.48l-.388-.23-4.02.957.975-3.925-.253-.402A9.808 9.808 0 012.182 12C2.182 6.58 6.58 2.182 12 2.182c5.42 0 9.818 4.398 9.818 9.818 0 5.42-4.398 9.818-9.818 9.818z"/></svg>
+          <span>Message on WhatsApp</span>
+        </a>
+        <a href="#portfolio" class="btn-ghost">View Our Work ↓</a>
+      </div>
+      <div class="hero-trust">
+        <span class="trust-badge"><span class="tb-icon">🔒</span> 100% Confidential</span>
+        <span class="trust-badge"><span class="tb-icon">⚡</span> Fast Turnaround</span>
+        <span class="trust-badge"><span class="tb-icon">✅</span> Satisfaction Guaranteed</span>
+        <span class="trust-badge"><span class="tb-icon">💰</span> Affordable Rates</span>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item"><div class="stat-num">500+</div><div class="stat-label">Projects Done</div></div>
+        <div class="stat-item"><div class="stat-num">200+</div><div class="stat-label">Happy Clients</div></div>
+        <div class="stat-item"><div class="stat-num">50+</div><div class="stat-label">Publications</div></div>
+        <div class="stat-item"><div class="stat-num">10+</div><div class="stat-label">Disciplines</div></div>
+      </div>
+    </div>
+    <div class="hero-image-panel">
+      <div class="hero-img-frame">
+        <div class="img-card-top">
+          <div class="card-emoji">📊</div>
+          <div><strong>Data Analysis Ready</strong><span>SPSS · Excel · AMOS</span></div>
+        </div>
+        <div class="hero-img-wrap">
+          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&q=85&auto=format&fit=crop" alt="Female research consultant working on laptop" loading="eager" onerror="this.src='https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=800&q=85&auto=format&fit=crop'">
+        </div>
+        <div class="img-badge">
+          <div class="img-badge-icon">✅</div>
+          <div class="img-badge-text">
+            <strong>Satisfaction Guaranteed</strong>
+            <div class="stars">★★★★★</div>
+            <span>Trusted by 500+ students</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BANNER -->
+<section id="stats">
+  <div class="stats-grid">
+    <div class="stat-box reveal">
+      <span class="stat-num" data-target="500">0</span>
+      <div class="stat-label">Projects Completed</div>
+    </div>
+    <div class="stat-box reveal">
+      <span class="stat-num" data-target="200">0</span>
+      <div class="stat-label">Happy Clients</div>
+    </div>
+    <div class="stat-box reveal">
+      <span class="stat-num" data-target="50">0</span>
+      <div class="stat-label">Publications Supported</div>
+    </div>
+    <div class="stat-box reveal">
+      <span class="stat-num" data-target="10">0</span>
+      <div class="stat-label">Years Experience</div>
+    </div>
+    <div class="stat-box reveal">
+      <span class="stat-num" data-suffix="/7">24</span>
+      <div class="stat-label">Support Available</div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <span class="section-label reveal">Our Work</span>
+  <h2 class="section-title reveal">Portfolio &amp; Sample Projects</h2>
+  <p class="section-intro reveal">Real examples of our completed academic work — data analysis, thesis writing, research proposals, and journal publications.</p>
+  <div class="portfolio-filter reveal">
+    <button class="filter-btn active" onclick="filterPortfolio('all', this)">All Projects</button>
+    <button class="filter-btn" onclick="filterPortfolio('data', this)">Data Analysis</button>
+    <button class="filter-btn" onclick="filterPortfolio('thesis', this)">Thesis &amp; Dissertation</button>
+    <button class="filter-btn" onclick="filterPortfolio('publication', this)">Publications</button>
+    <button class="filter-btn" onclick="filterPortfolio('proposal', this)">Research Proposals</button>
+    <button class="filter-btn" onclick="filterPortfolio('editing', this)">Editing</button>
+  </div>
+  <div class="portfolio-grid" id="portfolioGrid">
+
+    <div class="port-card reveal" data-cat="data">
+      <div class="port-thumb"><div class="port-thumb-inner"><div class="port-thumb-pattern"></div><span class="port-thumb-emoji">📊</span><span class="port-badge">Data Analysis</span></div></div>
+      <div class="port-body">
+        <div class="port-category">SPSS · Regression</div>
+        <h3>Survey Data Analysis — 450 Respondents</h3>
+        <p>Full SPSS analysis with descriptive statistics, correlation matrix, and multiple regression output for a Public Health MSc thesis.</p>
+        <a href="https://wa.me/2347069787900?text=Hello%2C%20I%20want%20to%20see%20a%20data%20analysis%20sample" class="port-link" target="_blank">View Sample →</a>
+      </div>
+    </div>
+
+    <div class="port-card reveal" data-cat="thesis">
+      <div class="port-thumb"><div class="port-thumb-inner"><div class="port-thumb-pattern"></div><span class="port-thumb-emoji">📖</span><span class="port-badge">Thesis</span></div></div>
+      <div class="port-body">
+        <div class="port-category">Chapter 1–5 · Environmental Science</div>
+        <h3>Heavy Metal Contamination in Medicinal Herbs — UniPort</h3>
+        <p>Complete thesis covering literature review, USEPA risk assessment (HQ, HI, ILCR), and statistical analysis with WHO limit comparisons.</p>
+        <a href="https://wa.me/2347069787900?text=Hello%2C%20I%20want%20to%20see%20a%20thesis%20sample" class="port-link" target="_blank">View Sample →</a>
+      </div>
+    </div>
+
+    <div class="port-card reveal" data-cat="publication">
+      <div class="port-thumb"><div class="port-thumb-inner"><div class="port-thumb-pattern"></div><span class="port-thumb-emoji">📰</span><span class="port-badge">Publication</span></div></div>
+      <div class="port-body">
+        <div class="port-category">Scopus-indexed · Chemistry</div>
+        <h3>Phytochemical Screening &amp; GC-MS Analysis — Journal Article</h3>
+        <p>Manuscript formatting and submission support for a peer-reviewed journal — from raw data to published article in 6 weeks.</p>
+        <a href="https://wa.me/2347069787900?text=Hello%2C%20I%20want%20to%20see%20a%20journal%20publication%20sample" class="port-link" target="_blank">View Sample →</a>
+      </div>
+    </div>
+
+    <div class="port-card reveal" data-cat="proposal">
+      <div class="port-thumb"><div class="port-thumb-inner"><div class="port-thumb-pattern"></div><span class="port-thumb-emoji">📋</span><span class="port-badge">Proposal</span></div></div>
+      <div class="port-body">
+        <div class="port-category">PhD Proposal · Environmental Chemistry</div>
+        <h3>Eco-toxicological Assessment of Gas Leakage — Rivers State</h3>
+        <p>Full PhD research proposal including background, objectives, methodology, and literature framework for PTDF scholarship application.</p>
+        <a href="https://wa.me/2347069787900?text=Hello%2C%20I%20want%20to%20see%20a%20research%20proposal%20sample" class="port-link" target="_blank">View Sample →</a>
+      </div>
+    </div>
+
+    <div class="port-card reveal" data-cat="data">
+      <div class="port-thumb"><div class="port-thumb-inner"><div class="port-thumb-pattern"></div><span class="port-thumb-emoji">📈</span><span class="port-badge">Data Analysis</span></div></div>
+      <div class="port-body">
+        <div class="port-category">AMOS · Structural Equation Modeling</div>
+        <h3>SEM Path Analysis for Business Administration PhD</h3>
+        <p>Full structural equation modeling using AMOS with confirmatory factor analysis, model fit indices, and path coefficient interpretation.</p>
+        <a href="https://wa.me/2347069787900?text=Hello%2C%20I%20want%20to%20see%20an%20AMOS%20SEM%20sample" class="port-link" target="_blank">View Sample →</a>
+      </div>
+    </div>
+
+    <div class="port-card reveal" data-cat="editing">
+      <div class="port-thumb"><div class="port-thumb-inner"><div class="port-thumb-pattern"></div><span class="port-thumb-emoji">✏️</span><span class="port-badge">Editing</span></div></div>
+      <div class="port-body">
+        <div class="port-category">APA 7th Edition · Formatting</div>
+        <h3>Full Dissertation Editing &amp; Turnitin Reduction</h3>
+        <p>Proofreading, APA formatting, table/figure formatting, and plagiarism reduction from 38% to under 10% for a 120-page dissertation.</p>
+        <a href="https://wa.me/2347069787900?text=Hello%2C%20I%20want%20to%20see%20an%20editing%20sample" class="port-link" target="_blank">View Sample →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="process">
+  <span class="section-label reveal section-center" style="display:block;text-align:center">Our Process</span>
+  <h2 class="section-title reveal section-center" style="text-align:center">How It Works</h2>
+  <p class="section-intro reveal" style="text-align:center;margin:0 auto 50px">From first contact to final delivery — a simple, transparent process designed around your needs.</p>
+  <div class="process-timeline">
+    <div class="process-step reveal">
+      <div class="step-num"><span class="step-emoji">💬</span></div>
+      <h3>Contact Us</h3>
+      <p>Reach out via WhatsApp or the contact form with your project details and deadline.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num"><span class="step-emoji">🎯</span></div>
+      <h3>Free Consultation</h3>
+      <p>We discuss your requirements, scope, and objectives in a free no-obligation consultation.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num"><span class="step-emoji">📝</span></div>
+      <h3>Project Evaluation</h3>
+      <p>We assess your project, provide a clear quote, and agree on the timeline and deliverables.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num"><span class="step-emoji">🔬</span></div>
+      <h3>Research Support</h3>
+      <p>Our experts work on your project with regular updates, quality checks, and milestone reports.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num"><span class="step-emoji">🎓</span></div>
+      <h3>Final Delivery</h3>
+      <p>Receive your completed work, review it, and request any revisions — until you're satisfied.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <span class="section-label reveal">What We Offer</span>
+  <h2 class="section-title reveal">Comprehensive Research Services</h2>
+  <p class="section-intro reveal">From proposal to final defense, we provide end-to-end academic support tailored to your needs.</p>
+  <div class="services-grid">
+    <div class="service-card reveal"><div class="service-icon">📝</div><h3>Project Writing (Chapter 1–5)</h3><p>Full thesis and dissertation writing, structured chapter by chapter to meet departmental standards.</p></div>
+    <div class="service-card reveal"><div class="service-icon">📊</div><h3>Data Analysis</h3><p>Statistical analysis using SPSS, Excel, and AMOS — regression, ANOVA, SEM, factor analysis, and more.</p></div>
+    <div class="service-card reveal"><div class="service-icon">🔍</div><h3>Plagiarism Reduction</h3><p>Turnitin and AI-check screening with expert paraphrasing to bring similarity scores within acceptable limits.</p></div>
+    <div class="service-card reveal"><div class="service-icon">✏️</div><h3>Editing &amp; Formatting</h3><p>Professional proofreading, APA/MLA/Chicago formatting, and document polishing for submission-ready work.</p></div>
+    <div class="service-card reveal"><div class="service-icon">📄</div><h3>Proposal Writing &amp; More</h3><p>Research proposal development, concept notes, and literature review drafting for any discipline.</p></div>
+    <div class="service-card reveal"><div class="service-icon">📋</div><h3>Instrumental Questionnaire</h3><p>Design and administration of research instruments — both manual paper forms and online survey platforms.</p></div>
+    <div class="service-card reveal"><div class="service-icon">🔬</div><h3>Laboratory Analysis</h3><p>Support for lab-based research including data interpretation, result reporting, and technical documentation.</p></div>
+    <div class="service-card reveal"><div class="service-icon">🧪</div><h3>Sample Collection</h3><p>Assistance with primary data and sample collection logistics for field and laboratory-based projects.</p></div>
+    <div class="service-card reveal"><div class="service-icon">💬</div><h3>Consultation</h3><p>Expert guidance on topic selection, research methodology, theoretical frameworks, and study design.</p></div>
+    <div class="service-card reveal"><div class="service-icon">📰</div><h3>Publications</h3><p>Manuscript formatting, journal article preparation, and guidance through the journal publication process.</p></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <span class="section-label reveal" style="display:block;text-align:center">Client Reviews</span>
+  <h2 class="section-title reveal" style="text-align:center">What Our Clients Say</h2>
+  <p class="section-intro reveal" style="text-align:center;margin:0 auto 46px">Hundreds of students have trusted MIJOS Research Services. Here's what they have to say.</p>
+  <div class="testimonials-grid">
+
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"I was really struggling with my SPSS data analysis — I didn't understand what half the outputs meant. MIJOS not only ran the analysis but explained every table to me. My supervisor was impressed. Highly recommend!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">👩🏾</div>
+        <div><div class="testi-name">Chidinma O.</div><div class="testi-meta">MSc Public Health · UNIPORT</div></div>
+      </div>
+    </div>
+
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"My Turnitin similarity was at 42% and I had only 3 days to resubmit. MIJOS brought it down to 8% while keeping the academic quality intact. Very professional and fast!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">👨🏾</div>
+        <div><div class="testi-name">Emeka T.</div><div class="testi-meta">BSc Banking &amp; Finance · RSUST</div></div>
+      </div>
+    </div>
+
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"I got a publication in a Scopus-indexed journal with MIJOS support. They handled everything from manuscript formatting to responding to reviewer comments. Worth every naira spent."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">👩🏽</div>
+        <div><div class="testi-name">Dr. Adaeze M.</div><div class="testi-meta">PhD Chemistry · UNIPORT</div></div>
+      </div>
+    </div>
+
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"My PhD proposal was rejected twice before I came to MIJOS. They restructured everything — the background, objectives, and methodology. Third submission was approved. Exceptional work!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">👨🏿</div>
+        <div><div class="testi-name">Fidelis A.</div><div class="testi-meta">PhD Candidate · Environmental Mgmt</div></div>
+      </div>
+    </div>
+
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"I contacted them at 11pm panicking about my chapter 3. They responded immediately, helped me restructure my methodology and provided a proper theoretical framework. Lifesavers!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">👩🏾</div>
+        <div><div class="testi-name">Blessing N.</div><div class="testi-meta">MSc Biochemistry · UNILAG</div></div>
+      </div>
+    </div>
+
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"The questionnaire they designed for my research was professional, well-structured, and perfectly aligned with my objectives. My supervisor approved it without a single revision. Amazing!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">👨🏾</div>
+        <div><div class="testi-name">Samuel I.</div><div class="testi-meta">BSc Economics · UNIPORT</div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section id="cases">
+  <span class="section-label reveal">Success Stories</span>
+  <h2 class="section-title reveal">Detailed Case Studies</h2>
+  <p class="section-intro reveal">Real project breakdowns showing our methodology, solutions, and measurable outcomes.</p>
+  <div class="cases-grid">
+
+    <div class="case-card reveal">
+      <div class="case-header">
+        <span class="case-tag">Data Analysis</span>
+        <h3>MSc Survey Analysis — 450 Respondents, Public Health Thesis</h3>
+      </div>
+      <div class="case-body">
+        <div class="case-row"><div class="case-row-label">Challenge</div><div class="case-row-text">Student had collected data from 450 respondents but had no knowledge of SPSS and was unable to interpret any statistical outputs before the defense deadline.</div></div>
+        <div class="case-row"><div class="case-row-label">Method Used</div><div class="case-row-text">Descriptive statistics, Cronbach's Alpha reliability test, Pearson correlation, and multiple linear regression using SPSS v26.</div></div>
+        <div class="case-row"><div class="case-row-label">Solution</div><div class="case-row-text">Ran full analysis, produced tables, interpreted all results, and integrated findings into Chapter 4 with proper APA formatting.</div></div>
+        <div class="case-stats">
+          <div class="case-stat"><div class="cs-num">450</div><div class="cs-label">Respondents</div></div>
+          <div class="case-stat"><div class="cs-num">72h</div><div class="cs-label">Turnaround</div></div>
+          <div class="case-stat"><div class="cs-num">A</div><div class="cs-label">Grade</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-card reveal">
+      <div class="case-header">
+        <span class="case-tag">Plagiarism Reduction</span>
+        <h3>120-Page Dissertation Reduced from 42% to 8% Similarity</h3>
+      </div>
+      <div class="case-body">
+        <div class="case-row"><div class="case-row-label">Challenge</div><div class="case-row-text">Final-year student had a 120-page dissertation with 42% Turnitin similarity score. University threshold was 15%. Defense was in 4 days.</div></div>
+        <div class="case-row"><div class="case-row-label">Method Used</div><div class="case-row-text">Expert paraphrasing, citation restructuring, synonym substitution, and sentence-level rewriting — without changing academic meaning.</div></div>
+        <div class="case-row"><div class="case-row-label">Solution</div><div class="case-row-text">Reduced similarity to 8% in under 48 hours while preserving academic tone, argument integrity, and reference accuracy.</div></div>
+        <div class="case-stats">
+          <div class="case-stat"><div class="cs-num">42%→8%</div><div class="cs-label">Similarity</div></div>
+          <div class="case-stat"><div class="cs-num">48h</div><div class="cs-label">Delivered</div></div>
+          <div class="case-stat"><div class="cs-num">✓</div><div class="cs-label">Approved</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-card reveal">
+      <div class="case-header">
+        <span class="case-tag">Journal Publication</span>
+        <h3>Scopus-Indexed Journal Publication — Chemistry Research</h3>
+      </div>
+      <div class="case-body">
+        <div class="case-row"><div class="case-row-label">Challenge</div><div class="case-row-text">PhD candidate had completed research but had never written a journal article and didn't know how to format or submit to indexed journals.</div></div>
+        <div class="case-row"><div class="case-row-label">Method Used</div><div class="case-row-text">Manuscript structuring (IMRaD format), journal selection, formatting to journal guidelines, and reviewer response management.</div></div>
+        <div class="case-row"><div class="case-row-label">Solution</div><div class="case-row-text">Submitted to and published in a Scopus-indexed chemistry journal within 6 weeks — including one round of reviewer revisions.</div></div>
+        <div class="case-stats">
+          <div class="case-stat"><div class="cs-num">6wk</div><div class="cs-label">To Publish</div></div>
+          <div class="case-stat"><div class="cs-num">Scopus</div><div class="cs-label">Indexed</div></div>
+          <div class="case-stat"><div class="cs-num">Q2</div><div class="cs-label">Journal Rank</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools">
+  <span class="section-label reveal" style="display:block;text-align:center">Our Toolkit</span>
+  <h2 class="section-title reveal" style="text-align:center">Tools &amp; Software We Use</h2>
+  <p class="section-intro reveal" style="text-align:center;margin:0 auto 46px">We work with industry-standard research tools to deliver professional, publication-ready results.</p>
+  <div class="tools-grid">
+    <div class="tool-card reveal"><span class="tool-icon">📊</span><div class="tool-name">SPSS</div><div class="tool-desc">Statistical analysis</div><span class="tool-badge">Primary</span></div>
+    <div class="tool-card reveal"><span class="tool-icon">🔷</span><div class="tool-name">AMOS</div><div class="tool-desc">Structural Equation Modeling</div><span class="tool-badge">Primary</span></div>
+    <div class="tool-card reveal"><span class="tool-icon">📗</span><div class="tool-name">Excel</div><div class="tool-desc">Data management &amp; charts</div><span class="tool-badge">Primary</span></div>
+    <div class="tool-card reveal"><span class="tool-icon">📐</span><div class="tool-name">R / R Studio</div><div class="tool-desc">Advanced statistics</div><span class="tool-badge">Advanced</span></div>
+    <div class="tool-card reveal"><span class="tool-icon">🐍</span><div class="tool-name">Python</div><div class="tool-desc">Data science &amp; ML</div><span class="tool-badge">Advanced</span></div>
+    <div class="tool-card reveal"><span class="tool-icon">📉</span><div class="tool-name">Stata</div><div class="tool-desc">Econometric analysis</div><span class="tool-badge">Specialist</span></div>
+    <div class="tool-card reveal"><span class="tool-icon">🗂️</span><div class="tool-name">NVivo</div><div class="tool-desc">Qualitative analysis</div><span class="tool-badge">Qualitative</span></div>
+    <div class="tool-card reveal"><span class="tool-icon">🔍</span><div class="tool-name">Turnitin</div><div class="tool-desc">Plagiarism detection</div><span class="tool-badge">Quality</span></div>
+    <div class="tool-card reveal"><span class="tool-icon">📚</span><div class="tool-name">Mendeley</div><div class="tool-desc">Reference management</div><span class="tool-badge">Citations</span></div>
+    <div class="tool-card reveal"><span class="tool-icon">📖</span><div class="tool-name">EndNote</div><div class="tool-desc">Bibliography &amp; citations</div><span class="tool-badge">Citations</span></div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE -->
+<section id="why">
+  <span class="section-label reveal">Our Commitment</span>
+  <h2 class="section-title reveal">Why Choose MIJOS?</h2>
+  <p class="section-intro reveal">We combine expertise, speed, and integrity to deliver the academic support you deserve.</p>
+  <div class="why-grid">
+    <div class="why-card reveal"><div class="why-icon">⚡</div><h3>Fast &amp; Reliable Delivery</h3><p>We respect your deadlines. Projects are delivered on time — without compromising quality.</p></div>
+    <div class="why-card reveal"><div class="why-icon">🔒</div><h3>Confidentiality Guaranteed</h3><p>Your information and work remain strictly private. We maintain absolute discretion at all times.</p></div>
+    <div class="why-card reveal"><div class="why-icon">💰</div><h3>Affordable Prices</h3><p>Quality academic support shouldn't break the bank. Our rates are fair, transparent, and student-friendly.</p></div>
+    <div class="why-card reveal"><div class="why-icon">✅</div><h3>Satisfaction Guaranteed</h3><p>We work closely with you until you are satisfied. Revisions included — because your success is our goal.</p></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <span class="section-label reveal" style="display:block;text-align:center">Common Questions</span>
+  <h2 class="section-title reveal" style="text-align:center">Frequently Asked Questions</h2>
+  <p class="section-intro reveal" style="text-align:center;margin:0 auto 42px">Everything you need to know before getting started. Still have questions? Message us on WhatsApp.</p>
+  <div class="faq-list">
+    <div class="faq-item reveal">
+      <div class="faq-q" onclick="toggleFaq(this)"><span>How much do your services cost?</span><div class="faq-icon">+</div></div>
+      <div class="faq-a"><p>Our pricing depends on the scope, complexity, and deadline of your project. We offer very affordable, student-friendly rates. Contact us on WhatsApp for a free, no-obligation quote tailored to your specific project.</p></div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q" onclick="toggleFaq(this)"><span>How fast can you deliver my project?</span><div class="faq-icon">+</div></div>
+      <div class="faq-a"><p>Turnaround time depends on the type and size of work. Data analysis can often be completed within 24–72 hours. Full chapter writing or thesis projects may take 1–4 weeks. We always aim to meet your deadline — even urgent ones.</p></div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q" onclick="toggleFaq(this)"><span>Is my information kept confidential?</span><div class="faq-icon">+</div></div>
+      <div class="faq-a"><p>Absolutely. All client information, project details, and communications are kept 100% confidential. We never share, publish, or reuse your work. Your privacy is our highest priority — always.</p></div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q" onclick="toggleFaq(this)"><span>Do you offer revisions after delivery?</span><div class="faq-icon">+</div></div>
+      <div class="faq-a"><p>Yes! We offer revisions as part of our service. If your supervisor requests changes or you are not satisfied with any aspect of the work, we will make the necessary revisions until you are happy with the result.</p></div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q" onclick="toggleFaq(this)"><span>Can you help with data analysis if I already have my data?</span><div class="faq-icon">+</div></div>
+      <div class="faq-a"><p>Yes, this is one of our most popular services. Simply send us your dataset (Excel, SPSS, Google Forms export, etc.) along with your research questions and objectives, and we will run the full analysis with interpretation and discussion.</p></div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q" onclick="toggleFaq(this)"><span>Can you help me get published in a journal?</span><div class="faq-icon">+</div></div>
+      <div class="faq-a"><p>Yes! We assist with manuscript preparation, formatting to journal guidelines, journal selection (Scopus, Web of Science, local journals), submission, and handling reviewer comments and revisions.</p></div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q" onclick="toggleFaq(this)"><span>How do I get started?</span><div class="faq-icon">+</div></div>
+      <div class="faq-a"><p>Simply click the "Message on WhatsApp" button anywhere on this page or fill in the contact form below. Describe your project and deadline, and we'll respond with a plan and quote — usually within the hour.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <span class="section-label reveal">Get In Touch</span>
+  <h2 class="section-title reveal">Ready to Get Started?</h2>
+  <p class="section-intro reveal">Reach out via WhatsApp for the fastest response, or fill in the form below and we'll get back to you shortly.</p>
+  <div class="contact-wrapper">
+    <div class="contact-info reveal">
+      <a href="https://wa.me/2347069787900?text=Hello%2C%20I%20need%20research%20assistance" class="contact-wa-btn" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.555 4.116 1.528 5.845L0 24l6.335-1.508A11.955 11.955 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818c-1.98 0-3.83-.54-5.42-1.48l-.388-.23-4.02.957.975-3.925-.253-.402A9.808 9.808 0 012.182 12C2.182 6.58 6.58 2.182 12 2.182c5.42 0 9.818 4.398 9.818 9.818 0 5.42-4.398 9.818-9.818 9.818z"/></svg>
+        Chat on WhatsApp Now
+      </a>
+      <div class="contact-detail"><div class="cd-icon">📍</div><div><strong>Location</strong><p>SUG Complex, Opp. ICTC,<br>Abuja Campus, University of Port Harcourt</p></div></div>
+      <div class="contact-detail"><div class="cd-icon">📱</div><div><strong>WhatsApp / Phone</strong><p>+234 706 978 7900</p></div></div>
+      <div class="contact-detail"><div class="cd-icon">⏰</div><div><strong>Availability</strong><p>Monday – Saturday: 8am – 9pm<br>Sunday: By appointment</p></div></div>
+    </div>
+    <div class="contact-form reveal">
+      <h3>Send a Message</h3>
+      <p class="form-sub">Tell us about your project and we'll provide a free quote.</p>
+      <div class="form-row">
+        <div class="form-group"><label for="name">Full Name</label><input type="text" id="name" placeholder="Your name"></div>
+        <div class="form-group"><label for="email">Email Address</label><input type="email" id="email" placeholder="your@email.com"></div>
+      </div>
+      <div class="form-group">
+        <label for="service">Service Required</label>
+        <select id="service">
+          <option value="" disabled selected>Select a service…</option>
+          <option>Project Writing (Chapter 1–5)</option>
+          <option>Data Analysis (SPSS / Excel / AMOS)</option>
+          <option>Plagiarism Reduction</option>
+          <option>Editing &amp; Formatting</option>
+          <option>Proposal Writing</option>
+          <option>Instrumental Questionnaire</option>
+          <option>Laboratory Analysis</option>
+          <option>Sample Collection</option>
+          <option>Consultation</option>
+          <option>Publications</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group"><label for="message">Message</label><textarea id="message" placeholder="Describe your project, deadline, and any specific requirements…"></textarea></div>
+      <button class="btn-submit" onclick="submitForm()">Send Message →</button>
+      <p class="form-note" id="formNote">All inquiries are handled with complete confidentiality.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">MIJOS <span>Research Services</span></div>
+  <div class="footer-location">📍 SUG Complex, Opp. ICTC, Abuja Campus, University of Port Harcourt</div>
+  <div class="footer-divider"></div>
+  <p class="footer-disclaimer">Services are academic guidance, editing, and consulting — we do not promote academic misconduct.</p>
+  <p class="footer-copy">© 2025 MIJOS Research Services. All rights reserved.</p>
+</footer>
+
+<script>
+// Navbar
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 40); });
+
+// Hamburger
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => { mobileMenu.classList.toggle('open'); });
+document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+// Scroll reveal + counter trigger
+const revealEls = document.querySelectorAll('.reveal');
+const countersStarted = new Set();
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const siblings = Array.from(e.target.parentElement.querySelectorAll('.reveal:not(.visible)'));
+      const idx = siblings.indexOf(e.target);
+      setTimeout(() => { e.target.classList.add('visible'); }, Math.min(idx * 80, 400));
+      revealObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+revealEls.forEach(el => revealObserver.observe(el));
+
+// Animated counters
+const counterEls = document.querySelectorAll('.stat-num[data-target]');
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting && !countersStarted.has(e.target)) {
+      countersStarted.add(e.target);
+      const target = parseInt(e.target.dataset.target);
+      const duration = 1800;
+      const step = target / (duration / 16);
+      let current = 0;
+      const suffix = e.target.dataset.suffix || '+';
+      const timer = setInterval(() => {
+        current += step;
+        if (current >= target) { current = target; clearInterval(timer); }
+        e.target.textContent = Math.floor(current) + suffix;
+      }, 16);
+      counterObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+counterEls.forEach(el => counterObserver.observe(el));
+
+// Portfolio filter
+function filterPortfolio(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.port-card').forEach(card => {
+    if (cat === 'all' || card.dataset.cat === cat) {
+      card.style.display = 'flex';
+      setTimeout(() => card.classList.add('visible'), 50);
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+
+// FAQ accordion
+function toggleFaq(el) {
+  const item = el.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// Form submit
+function submitForm() {
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const service = document.getElementById('service').value;
+  const message = document.getElementById('message').value.trim();
+  const note = document.getElementById('formNote');
+  if (!name || !email || !service || !message) {
+    note.style.color = '#e74c3c';
+    note.textContent = 'Please fill in all fields before sending.';
+    return;
+  }
+  const waText = encodeURIComponent(`Hello MIJOS Research Services!\n\nName: ${name}\nEmail: ${email}\nService: ${service}\n\nMessage:\n${message}`);
+  window.open(`https://wa.me/2347069787900?text=${waText}`, '_blank');
+  note.style.color = '#25D366';
+  note.textContent = '✓ Redirecting to WhatsApp…';
+  document.getElementById('name').value = '';
+  document.getElementById('email').value = '';
+  document.getElementById('service').selectedIndex = 0;
+  document.getElementById('message').value = '';
+}
+</script>
+</body>
+</html>
